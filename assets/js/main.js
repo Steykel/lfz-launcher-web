@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // URL del repositorio de GitHub (Formato: usuario/repositorio)
-    const repoPath = 'Steykel/LFZ-Launcher-Descargas'; 
+    const repoPath = 'Steykel/LFZ-Launcher-Java'; 
     const apiUrl = `https://api.github.com/repos/${repoPath}/releases/latest`;
 
     // Detectar Sistema Operativo
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .catch(error => {
             console.error('Error obteniendo release de GitHub:', error);
-            versionLabel.textContent = 'v1.3.22 (Manual)';
+            versionLabel.textContent = 'v1.3.23 (Manual)';
         });
 
     // Efecto simple de scroll suave (Smooth Scroll)
