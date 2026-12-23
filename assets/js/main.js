@@ -43,8 +43,27 @@ document.addEventListener('DOMContentLoaded', () => {
         })
         .catch(error => {
             console.error('Error obteniendo release de GitHub:', error);
-            versionLabel.textContent = 'v1.3.23 (Manual)';
+            versionLabel.textContent = 'v1.3.24 (Manual)';
         });
+
+    // Selector de capturas reales del launcher en Hero
+    const showcaseImg = document.getElementById('hero-showcase-img');
+    const showcaseTabs = document.querySelectorAll('.mockup-tab');
+    if (showcaseImg && showcaseTabs.length > 0) {
+        showcaseTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const nextSrc = tab.getAttribute('data-src');
+                const nextAlt = tab.getAttribute('data-alt');
+                if (!nextSrc || showcaseImg.getAttribute('src') === nextSrc) return;
+                showcaseTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                showcaseImg.style.opacity = '0.35';
+                showcaseImg.setAttribute('src', nextSrc);
+                if (nextAlt) showcaseImg.setAttribute('alt', nextAlt);
+                setTimeout(() => { showcaseImg.style.opacity = '1'; }, 120);
+            });
+        });
+    }
 
     // Efecto simple de scroll suave (Smooth Scroll)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
