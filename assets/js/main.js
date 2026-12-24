@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Elementos del DOM
     const versionLabel = document.getElementById('latest-version');
+    const downloadVersionTag = document.getElementById('download-version-tag');
     const btnHeroDownload = document.getElementById('btn-hero-download');
     const btnFinalDownload = document.getElementById('btn-final-download');
 
@@ -19,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Obtener la última versión desde GitHub Releases (solo en páginas con versión/descarga)
-    if (versionLabel || btnHeroDownload || btnFinalDownload) {
+    if (versionLabel || downloadVersionTag || btnHeroDownload || btnFinalDownload) {
         fetch(apiUrl)
             .then(response => {
                 if (!response.ok) throw new Error('No se pudo cargar la versión');
@@ -30,6 +31,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (versionLabel) {
                     versionLabel.textContent = versionName;
                     versionLabel.style.color = 'var(--primary)';
+                }
+                if (downloadVersionTag && data.tag_name) {
+                    downloadVersionTag.textContent = data.tag_name;
                 }
 
                 // Buscar el archivo .exe en los assets del release

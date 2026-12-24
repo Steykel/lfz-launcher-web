@@ -79,44 +79,117 @@
 
     <!-- Características -->
     <section id="caracteristicas" class="features">
-        <h2 class="section-title">¿Por qué usar <span class="text-gradient">LFZ Launcher</span>?</h2>
+        <div class="section-header-left">
+            <h2 class="section-title">Diseñado para jugar sin configurar archivos a mano</h2>
+            <p class="section-subtitle">Cada instancia mantiene sus propios mods, Java correcto, shaders y perfil visual sin conflictos.</p>
+        </div>
 
-        <div class="feature-grid">
-            <div class="feature-card glass-panel">
-                <div class="feature-icon"><i class="ph-fill ph-rocket-launch"></i></div>
-                <h3>Rendimiento Máximo</h3>
-                <p>Prioridad de GPU dedicada, ajustes de RAM por instancia y descarga automática del Java correcto (desde Java 8 hasta Java 25).</p>
-            </div>
+        <div class="bento-grid">
+            <article class="bento-card bento-wide">
+                <div class="bento-body">
+                    <div class="feature-icon"><i class="ph-fill ph-package"></i></div>
+                    <h3>Modpacks de Modrinth e importación directa</h3>
+                    <p>Explora miles de modpacks integrados con Modrinth o arrastra paquetes locales <code>.mrpack</code> y archivos ZIP estilo Prism / MultiMC para crear instancias listas en segundos.</p>
+                    <div class="loader-chips" aria-label="Cargadores y formatos compatibles">
+                        <span class="loader-chip">Vanilla</span>
+                        <span class="loader-chip">Fabric</span>
+                        <span class="loader-chip">OptiFine</span>
+                        <span class="loader-chip">Forge</span>
+                        <span class="loader-chip">NeoForge</span>
+                        <span class="loader-chip accent">.mrpack</span>
+                        <span class="loader-chip accent">Prism ZIP</span>
+                    </div>
+                </div>
+                <div class="bento-preview">
+                    <img src="assets/images/modpacks-showcase.png" alt="Explorador de modpacks en LFZ Launcher" loading="lazy">
+                </div>
+            </article>
 
-            <div class="feature-card glass-panel">
-                <div class="feature-icon"><i class="ph-fill ph-package"></i></div>
-                <h3>Modpacks e Importación</h3>
-                <p>Explora e instala modpacks desde Modrinth en un clic o importa tus paquetes locales <code>.mrpack</code> y archivos ZIP estilo Prism.</p>
-            </div>
+            <article class="bento-card">
+                <div class="feature-icon"><i class="ph-fill ph-cpu"></i></div>
+                <h3>Java automático y prioridad de GPU</h3>
+                <p>Detecta y descarga el Java exacto (de Java 8 a Java 25 para versiones recientes y snapshots), prioriza tu gráfica dedicada y ajusta la RAM por perfil.</p>
+                <div class="spec-pills">
+                    <span>Java 8 &ndash; 25</span>
+                    <span>1G &ndash; 16G RAM</span>
+                    <span>GPU Dedicada</span>
+                </div>
+            </article>
 
-            <div class="feature-card glass-panel">
-                <div class="feature-icon"><i class="ph-fill ph-paint-brush"></i></div>
-                <h3>Skins y Personalización</h3>
-                <p>Soporte para cuenta Microsoft oficial y skins locales Offline visibles dentro del juego, además de fondos e iconos propios.</p>
-            </div>
+            <article class="bento-card">
+                <div class="feature-icon"><i class="ph-fill ph-user-focus"></i></div>
+                <h3>Skins Offline, Microsoft y fondos</h3>
+                <p>Las cuentas Microsoft muestran su skin oficial de Mojang; en cuentas Offline puedes subir tu archivo <code>.png</code> para verlo en el launcher y dentro del juego, junto a fondos propios.</p>
+                <div class="spec-pills">
+                    <span>Microsoft OAuth</span>
+                    <span>Skin Local PNG</span>
+                    <span>Fondos Custom</span>
+                </div>
+            </article>
+
+            <article class="bento-card bento-guides">
+                <div class="bento-guides-head">
+                    <div>
+                        <h3>Guías rápidas para empezar</h3>
+                        <p>Resuelve dudas de FPS, memoria RAM y errores frecuentes en minutos.</p>
+                    </div>
+                    <a href="tutoriales.html" class="btn-secondary">Ver las 18 guías <i class="ph-bold ph-arrow-right"></i></a>
+                </div>
+                <div class="quick-guides-list">
+                    <a href="articulos/como-optimizar-minecraft-con-fabric.html" class="quick-guide-item">
+                        <span class="tutorial-badge">Optimización</span>
+                        <strong>Optimizar Minecraft con Fabric y Sodium</strong>
+                        <i class="ph-bold ph-arrow-up-right"></i>
+                    </a>
+                    <a href="articulos/cuanta-ram-asignar-minecraft.html" class="quick-guide-item">
+                        <span class="tutorial-badge">Optimización</span>
+                        <strong>Cuánta RAM asignar sin causar tirones</strong>
+                        <i class="ph-bold ph-arrow-up-right"></i>
+                    </a>
+                    <a href="articulos/solucion-jni-error-java-exception.html" class="quick-guide-item">
+                        <span class="tutorial-badge soporte">Errores y Java</span>
+                        <strong>Solución al error JNI al abrir el juego</strong>
+                        <i class="ph-bold ph-arrow-up-right"></i>
+                    </a>
+                </div>
+            </article>
         </div>
     </section>
 
     <!-- Download Section -->
     <section id="descargar" class="download-section">
-        <div class="glass-panel download-box">
-            <h2>Comienza tu aventura ahora</h2>
-            <p>Descarga la última versión de LFZ Launcher, instálalo en segundos y empieza a jugar tus mundos favoritos.
-            </p>
+        <div class="download-banner">
+            <div class="download-banner-main">
+                <h2>Descarga LFZ Launcher para Windows</h2>
+                <p>Instalador directo para Windows 10 y 11. Configura accesos directos, perfiles aislados y actualizaciones desde el propio launcher.</p>
+                <div class="download-banner-actions">
+                    <a href="https://github.com/Steykel/LFZ-Launcher-Java/releases/latest" id="btn-final-download"
+                        class="btn-primary large" target="_blank">
+                        <i class="ph-bold ph-download-simple"></i> Descargar Instalador (.exe)
+                    </a>
+                    <a href="https://github.com/Steykel/LFZ-Launcher-Java/releases/latest" class="btn-secondary" target="_blank" rel="noopener">
+                        <i class="ph-bold ph-github-logo"></i> Notas de versión
+                    </a>
+                </div>
+            </div>
 
-            <a href="https://github.com/Steykel/LFZ-Launcher-Java/releases/latest" id="btn-final-download"
-                class="btn-primary large" target="_blank">
-                <i class="ph-bold ph-download-simple"></i> Descargar Instalador (.exe)
-            </a>
-
-            <div class="sys-req">
-                <p><i class="ph ph-info"></i> Compatible con Windows 10 y 11 (64-bits).</p>
-                <p>El instalador configurará todo por ti automáticamente.</p>
+            <div class="download-specs" aria-label="Requisitos y detalles del instalador">
+                <div class="download-spec-row">
+                    <span>Última versión</span>
+                    <strong id="download-version-tag">v1.3.24</strong>
+                </div>
+                <div class="download-spec-row">
+                    <span>Sistema</span>
+                    <strong>Windows 10 / 11 (64-bits)</strong>
+                </div>
+                <div class="download-spec-row">
+                    <span>Cargadores</span>
+                    <strong>Vanilla, Fabric, OptiFine, Forge, NeoForge</strong>
+                </div>
+                <div class="download-spec-row">
+                    <span>Cuentas</span>
+                    <strong>Microsoft (Premium) y Offline</strong>
+                </div>
             </div>
         </div>
     </section>
