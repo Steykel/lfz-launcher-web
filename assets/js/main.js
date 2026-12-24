@@ -14,37 +14,60 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Cambiar texto de los botones si no es Windows
     if (!isWindows) {
-        btnHeroDownload.innerHTML = '<i class="ph-bold ph-warning"></i> Descargar (Solo Windows)';
-        btnFinalDownload.innerHTML = '<i class="ph-bold ph-warning"></i> Descargar (Solo Windows)';
+        if (btnHeroDownload) btnHeroDownload.innerHTML = '<i class="ph-bold ph-warning"></i> Descargar (Solo Windows)';
+        if (btnFinalDownload) btnFinalDownload.innerHTML = '<i class="ph-bold ph-warning"></i> Descargar (Solo Windows)';
     }
 
-    // Obtener la última versión desde GitHub Releases
-    fetch(apiUrl)
-        .then(response => {
-            if (!response.ok) throw new Error('No se pudo cargar la versión');
-            return response.json();
-        })
-        .then(data => {
-            const versionName = data.name || data.tag_name;
-            versionLabel.textContent = versionName;
-            versionLabel.style.color = 'var(--primary)';
-            
-            // Buscar el archivo .exe en los assets del release
-            const exeAsset = data.assets.find(asset => asset.name.endsWith('.exe'));
-            
-            if (exeAsset) {
-                // Actualizar los enlaces de descarga
-                btnHeroDownload.href = exeAsset.browser_download_url;
-                btnFinalDownload.href = exeAsset.browser_download_url;
-                
-                // Efecto visual de que está listo
-                btnHeroDownload.style.boxShadow = '0 0 20px rgba(255, 51, 102, 0.4)';
-            }
-        })
-        .catch(error => {
-            console.error('Error obteniendo release de GitHub:', error);
-            versionLabel.textContent = 'v1.3.24 (Manual)';
+    // Obtener la última versión desde GitHub Releases (solo en páginas con versión/descarga)
+    if (versionLabel || btnHeroDownload || btnFinalDownload) {
+        fetch(apiUrl)
+            .then(response => {
+                if (!response.ok) throw new Error('No se pudo cargar la versión');
+                return response.json();
+            })
+            .then(data => {
+                const versionName = data.name || data.tag_name;
+                if (versionLabel) {
+                    versionLabel.textContent = versionName;
+                    versionLabel.style.color = 'var(--primary)';
+                }
+
+                // Buscar el archivo .exe en los assets del release
+                const exeAsset = data.assets ? data.assets.find(asset => asset.name.endsWith('.exe')) : null;
+
+                if (exeAsset) {
+                    if (btnHeroDownload) {
+                        btnHeroDownload.href = exeAsset.browser_download_url;
+                        btnHeroDownload.style.boxShadow = '0 0 20px rgba(230, 57, 70, 0.38)';
+                    }
+                    if (btnFinalDownload) {
+                        btnFinalDownload.href = exeAsset.browser_download_url;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error obteniendo release de GitHub:', error);
+                if (versionLabel) {
+                    versionLabel.textContent = 'LFZ Launcher v1.3.24';
+                }
+            });
+    }
+
+    // Menú móvil responsive
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+            const opened = navLinks.classList.toggle('open');
+            navToggle.setAttribute('aria-expanded', opened ? 'true' : 'false');
         });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
 
     // Selector de capturas reales del launcher en Hero
     const showcaseImg = document.getElementById('hero-showcase-img');
@@ -63,6 +86,87 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(() => { showcaseImg.style.opacity = '1'; }, 120);
             });
         });
+    }
+
+    // Búsqueda y filtrado en Tutoriales
+    const searchInput = document.getElementById('tutorial-search');
+    const searchClear = document.getElementById('tutorial-search-clear');
+    const filterPills = document.querySelectorAll('.filter-pill');
+    const featuredCard = document.getElementById('featured-tutorial-card');
+    const tutorialCards = Array.from(document.querySelectorAll('.tutorial-card'));
+    const countLabel = document.getElementById('tutorials-count');
+    const emptyState = document.getElementById('tutorials-empty');
+    const resetBtn = document.getElementById('tutorials-reset');
+
+    if (tutorialCards.length > 0) {
+        let activeCategory = 'all';
+
+        const applyTutorialFilter = () => {
+            const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            if (searchClear) {
+                searchClear.classList.toggle('visible', query.length > 0);
+            }
+
+            let visibleTotal = 0;
+
+            if (featuredCard) {
+                const fCat = featuredCard.getAttribute('data-category') || '';
+                const fText = featuredCard.textContent.toLowerCase();
+                const catMatch = activeCategory === 'all' || fCat === activeCategory;
+                const textMatch = !query || fText.includes(query);
+                const showFeatured = catMatch && textMatch;
+                featuredCard.style.display = showFeatured ? 'grid' : 'none';
+                if (showFeatured) visibleTotal++;
+            }
+
+            tutorialCards.forEach(card => {
+                const cat = card.getAttribute('data-category') || '';
+                const text = card.textContent.toLowerCase();
+                const catMatch = activeCategory === 'all' || cat === activeCategory;
+                const textMatch = !query || text.includes(query);
+                const show = catMatch && textMatch;
+                card.style.display = show ? 'flex' : 'none';
+                if (show) visibleTotal++;
+            });
+
+            if (countLabel) {
+                countLabel.textContent = visibleTotal === 1
+                    ? 'Mostrando 1 guía'
+                    : `Mostrando ${visibleTotal} guías`;
+            }
+            if (emptyState) {
+                emptyState.classList.toggle('visible', visibleTotal === 0);
+            }
+        };
+
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                filterPills.forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                activeCategory = pill.getAttribute('data-filter') || 'all';
+                applyTutorialFilter();
+            });
+        });
+
+        if (searchInput) {
+            searchInput.addEventListener('input', applyTutorialFilter);
+        }
+        if (searchClear) {
+            searchClear.addEventListener('click', () => {
+                searchInput.value = '';
+                searchInput.focus();
+                applyTutorialFilter();
+            });
+        }
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                if (searchInput) searchInput.value = '';
+                activeCategory = 'all';
+                filterPills.forEach(p => p.classList.toggle('active', p.getAttribute('data-filter') === 'all'));
+                applyTutorialFilter();
+            });
+        }
+        applyTutorialFilter();
     }
 
     // Efecto simple de scroll suave (Smooth Scroll)
@@ -104,8 +208,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 this.size = Math.random() * 2 + 1;
                 this.speedX = Math.random() * 1 - 0.5;
                 this.speedY = Math.random() * 1 - 0.5;
-                // Colores rojos/naranjas para que combine con el diseño
-                const colors = ['rgba(255, 51, 102, 0.5)', 'rgba(255, 112, 67, 0.4)', 'rgba(255, 255, 255, 0.1)'];
+                // Colores carmesí/oscuros para que combine con el diseño del launcher
+                const colors = ['rgba(230, 57, 70, 0.42)', 'rgba(200, 35, 51, 0.3)', 'rgba(255, 255, 255, 0.08)'];
                 this.color = colors[Math.floor(Math.random() * colors.length)];
             }
             update() {
@@ -144,7 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     if (distance < 120) {
                         ctx.beginPath();
-                        ctx.strokeStyle = `rgba(255, 51, 102, ${0.1 - distance/1200})`;
+                        ctx.strokeStyle = `rgba(230, 57, 70, ${0.09 - distance/1350})`;
                         ctx.lineWidth = 0.5;
                         ctx.moveTo(particles[i].x, particles[i].y);
                         ctx.lineTo(particles[j].x, particles[j].y);

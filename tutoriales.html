@@ -23,176 +23,340 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="nav-content">
-            <div class="logo">
-                <a href="index.html" style="color: inherit; text-decoration: none;">
-                    <i class="ph-fill ph-cube"></i> LFZ <span>Launcher</span>
-                </a>
-            </div>
+            <a href="index.html" class="logo">
+                <img src="assets/images/logo-mark.png" alt="LFZ Launcher" class="brand-mark" width="30" height="30">
+                LFZ <span>Launcher</span>
+            </a>
+            <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <i class="ph-bold ph-list"></i>
+            </button>
             <ul class="nav-links">
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="index.html#caracteristicas">Características</a></li>
-                <li><a href="tutoriales.html">Tutoriales</a></li>
+                <li><a href="tutoriales.html" class="active">Tutoriales</a></li>
                 <li><a href="index.html#descargar" class="btn-nav">Descargar</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Header Tutoriales -->
-    <header class="blog-header" style="padding-top: 150px; text-align: center; max-width: 800px; margin: 0 auto;">
-        <h1 class="hero-title">Centro de <span class="text-gradient">Tutoriales</span></h1>
-        <p class="hero-subtitle">Mejora tu experiencia en Minecraft, aprende a usar Modrinth, optimiza tu PC y mantente al día con nuestras guías completas.</p>
-    </header>
+    <main class="tutorials-page">
+        <header class="tutorials-hero">
+            <h1 class="tutorials-title">Guías y tutoriales</h1>
+            <p class="tutorials-subtitle">Optimiza tus FPS, instala modpacks sin errores y domina cada ajuste de LFZ Launcher con guías claras paso a paso.</p>
 
-    <!-- Grid de Artículos -->
-    <section class="blog-section" style="max-width: 1200px; margin: 0 auto; padding: 40px 20px 100px;">
-        <div class="feature-grid">
-            
-            <!-- Tarjeta 1 -->
-            <a href="articulos/como-optimizar-minecraft-con-fabric.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/shader.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Cómo optimizar Minecraft al máximo usando Fabric y Sodium en 2026</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Descubre cómo pasar de 40 FPS a más de 300 FPS instalando el combo definitivo de optimización para Minecraft moderno.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por Steykel &bull; 30 de Julio, 2026</div>
-            </a>
+            <div class="tutorials-controls">
+                <div class="tutorials-search-wrap">
+                    <i class="ph-bold ph-magnifying-glass"></i>
+                    <input type="search" id="tutorial-search" class="tutorials-search" placeholder="Buscar guía, mod o error (ej: Sodium, RAM, JNI)..." aria-label="Buscar tutoriales">
+                    <button type="button" id="tutorial-search-clear" class="tutorials-search-clear" aria-label="Limpiar búsqueda">
+                        <i class="ph-bold ph-x"></i>
+                    </button>
+                </div>
 
-            <!-- Tarjeta 2 -->
-            <a href="articulos/java-21-vs-java-25-rendimiento.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/javaversion.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Java 21 vs Java 25: ¿Cuál usar para mejorar el rendimiento de Minecraft?</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Una comparativa técnica sobre qué versión del JDK debes usar según si juegas en la 1.20 o en las snapshots más recientes.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por Steykel &bull; 28 de Julio, 2026</div>
-            </a>
+                <div class="tutorials-filters" role="group" aria-label="Filtrar guías por tema">
+                    <button type="button" class="filter-pill active" data-filter="all">Todos</button>
+                    <button type="button" class="filter-pill" data-filter="optimizacion">Optimización</button>
+                    <button type="button" class="filter-pill" data-filter="modpacks">Modpacks</button>
+                    <button type="button" class="filter-pill" data-filter="soporte">Errores y Java</button>
+                    <button type="button" class="filter-pill" data-filter="guias">Guías</button>
+                </div>
+            </div>
+        </header>
 
-            <!-- Tarjeta 3 -->
-            <a href="articulos/mejores-modpacks-modrinth-2026.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/modpack.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Top 5 Mejores Modpacks en Modrinth que debes probar</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Una selección de modpacks imprescindibles para aventuras, rol y automatización de fábricas, fáciles de instalar desde LFZ Launcher.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por Steykel &bull; 25 de Julio, 2026</div>
-            </a>
+        <p class="tutorials-count" id="tutorials-count">Mostrando 18 guías</p>
 
-            <!-- Tarjeta 4 -->
-            <a href="articulos/error-out-of-memory.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/ram.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Cómo solucionar el error "Out of Memory" (Falta de Memoria)</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Guía paso a paso para solucionar el famoso error de Out of Memory en Minecraft ajustando la RAM desde LFZ Launcher.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por Steykel &bull; 30 de Julio, 2026</div>
-            </a>
+        <!-- Guía destacada -->
+        <a href="articulos/como-optimizar-minecraft-con-fabric.html" class="featured-tutorial" id="featured-tutorial-card" data-category="optimizacion">
+            <div class="featured-tutorial-media">
+                <img src="assets/images/shader.png" alt="Cómo optimizar Minecraft usando Fabric y Sodium">
+            </div>
+            <div class="featured-tutorial-body">
+                <div class="featured-badge-row">
+                    <span class="tutorial-badge">Guía destacada</span>
+                    <span class="tutorial-readtime">Optimización &bull; 30 de Julio, 2026</span>
+                </div>
+                <h2>Cómo optimizar Minecraft al máximo usando Fabric y Sodium en 2026</h2>
+                <p>Descubre cómo pasar de 40 FPS a más de 300 FPS instalando el combo definitivo de optimización y shaders ligeros para Minecraft moderno.</p>
+                <span class="featured-cta">Leer guía completa <i class="ph-bold ph-arrow-right"></i></span>
+            </div>
+        </a>
 
-            <!-- Tarjeta 5 -->
-            <a href="articulos/minecraft-se-cierra-solo-crash.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/crash.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Mi Minecraft se cierra solo (Crash): Causas y soluciones</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Descubre por qué Minecraft se crashea o cierra repentinamente y cómo solucionar problemas de incompatibilidad de mods y Java.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por Steykel &bull; 30 de Julio, 2026</div>
-            </a>
-
-            <!-- Nuevos 7 Tutoriales -->
-            <a href="articulos/sodium-vs-optifine.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/sodium-optifine.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Sodium vs OptiFine en 2026: ¿Cuál da realmente más FPS?</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Una comparativa directa. Explicamos por qué OptiFine era el rey antes y por qué Sodium es la mejor opción hoy para PCs de bajos recursos.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 9 de Agosto, 2026</div>
-            </a>
-            
-            <a href="articulos/cuanta-ram-asignar-minecraft.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/ram-guide.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">La cantidad perfecta de RAM para Minecraft (No cometas este error)</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Un tutorial sobre cómo usar el ajustador de RAM del LFZ Launcher correctamente para no ahogar el Garbage Collector.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 9 de Agosto, 2026</div>
-            </a>
-            
-            <a href="articulos/guia-jei-just-enough-items.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/jei-mod.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">JEI (Just Enough Items): Nunca más busques crafteos en Google</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Explicamos cómo funciona el mod más descargado de la historia, atajos de teclado básicos y cómo instalarlo.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 9 de Agosto, 2026</div>
-            </a>
-            
-            <a href="articulos/grabar-cinematicas-replay-mod.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/replay-mod.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Cómo grabar cinemáticas increíbles con Replay Mod</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Tutorial para creadores de contenido sobre cómo grabar videos de Minecraft con movimientos de cámara suaves.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 9 de Agosto, 2026</div>
-            </a>
-            
-            <a href="articulos/conectar-portales-nether.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/nether-portals.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Cómo conectar portales del Nether para viajar rápido</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">La matemática básica del Nether y cómo enlazar portales correctamente para viajar miles de bloques en segundos.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 9 de Agosto, 2026</div>
-            </a>
-            
-            <a href="articulos/crear-servidor-minecraft-gratis.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/free-server.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Cómo crear un servidor de Minecraft GRATIS</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Alternativas a jugar en LAN, mencionando servicios como Aternos o el uso del Mod Essential para invitar amigos.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 9 de Agosto, 2026</div>
-            </a>
-            
-            <a href="articulos/migrar-tlauncher-a-lfz-launcher.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/migration.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Cómo migrar de TLauncher al LFZ Launcher</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Una guía para pasar tus mundos y mods desde launchers antiguos hacia las nuevas instancias del LFZ Launcher.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 9 de Agosto, 2026</div>
+        <!-- Grid de Artículos -->
+        <section class="tutorials-grid" aria-label="Lista de tutoriales">
+            <a href="articulos/java-21-vs-java-25-rendimiento.html" class="tutorial-card" data-category="optimizacion">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/javaversion.png" alt="Java 21 vs Java 25 en Minecraft" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge">Optimización</span>
+                    <h3 class="tutorial-card-title">Java 21 vs Java 25: ¿Cuál usar para mejorar el rendimiento de Minecraft?</h3>
+                    <p class="tutorial-card-desc">Comparativa técnica sobre qué versión del JDK conviene usar según si juegas en la 1.20 o en las snapshots más recientes.</p>
+                    <div class="tutorial-card-footer">
+                        <span>Steykel &bull; 28 Jul 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
             </a>
 
-            <!-- Nuevos 6 Tutoriales (Parte 2) -->
-            <a href="articulos/mods-revivir-pc-bajos-recursos.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/pc-low-end.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Los 5 Mods Clave para revivir una PC de 4GB de RAM en 2026</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">El "Santo Grial" de los mods de rendimiento para Fabric que optimizan el juego mucho mejor que Mojang.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 10 de Agosto, 2026</div>
-            </a>
-            
-            <a href="articulos/minecraft-fps-lag-microstuttering.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/micro-stuttering.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">¿Por qué mi Minecraft a 144 FPS se siente con lag? (Micro-stuttering)</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Explicamos qué es el Frametime y por qué limitar los FPS a la tasa de refresco de tu monitor es vital.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 10 de Agosto, 2026</div>
-            </a>
-            
-            <a href="articulos/solucion-jni-error-java-exception.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/jni-error.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Solución: 'JNI Error has occurred' al abrir Minecraft</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">El error número 1 de quienes instalan mal Java y cómo LFZ Launcher te ahorra este dolor de cabeza.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 10 de Agosto, 2026</div>
-            </a>
-            
-            <a href="articulos/solucion-pantalla-negra-nvidia-sodium.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/nvidia-sodium.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Pantalla Negra en Minecraft con tarjetas NVIDIA y Sodium</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">La solución definitiva al error de 'Invalid operation' con Sodium en portátiles Gamer y cómo LFZ lo parcha automáticamente.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 10 de Agosto, 2026</div>
-            </a>
-            
-            <a href="articulos/modrinth-vs-curseforge-diferencias.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/modrinth-vs-curseforge.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Modrinth vs CurseForge: Por qué todos se cambian</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Descubre por qué Modrinth es más rápido, limpio y paga mejor a los creadores que las plataformas tradicionales.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 10 de Agosto, 2026</div>
-            </a>
-            
-            <a href="articulos/jugar-modpacks-con-un-clic.html" class="feature-card glass-panel" style="text-decoration: none; color: inherit; display: block; text-align: left; padding: 25px;">
-                <div class="blog-image" style="background-image: url('assets/images/modpacks-1click.png');"></div>
-                <h3 style="color: var(--primary); font-size: 1.4rem;">Cómo instalar y jugar Modpacks gigantes con 1 solo clic</h3>
-                <p style="margin-top: 10px; font-size: 0.95rem;">Un tutorial enfocado a enseñar cómo jugar packs pesados como Better MC o RLCraft sin configurar nada.</p>
-                <div style="margin-top: 15px; font-size: 0.85rem; color: #888;">Por LFZ Team &bull; 10 de Agosto, 2026</div>
+            <a href="articulos/mejores-modpacks-modrinth-2026.html" class="tutorial-card" data-category="modpacks">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/modpack.png" alt="Mejores Modpacks en Modrinth" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge modpacks">Modpacks</span>
+                    <h3 class="tutorial-card-title">Top 5 Mejores Modpacks en Modrinth que debes probar</h3>
+                    <p class="tutorial-card-desc">Selección de modpacks imprescindibles para aventuras, rol y automatización de fábricas, fáciles de instalar desde LFZ Launcher.</p>
+                    <div class="tutorial-card-footer">
+                        <span>Steykel &bull; 25 Jul 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
             </a>
 
+            <a href="articulos/jugar-modpacks-con-un-clic.html" class="tutorial-card" data-category="modpacks">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/modpacks-1click.png" alt="Instalar Modpacks con 1 clic en LFZ Launcher" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge modpacks">Modpacks</span>
+                    <h3 class="tutorial-card-title">Cómo instalar y jugar Modpacks gigantes con 1 solo clic</h3>
+                    <p class="tutorial-card-desc">Tutorial enfocado en instalar y configurar packs populares como Better MC o Cobblemon sin pelearte con archivos manuales.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 10 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/error-out-of-memory.html" class="tutorial-card" data-category="soporte">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/ram.png" alt="Solucionar Out of Memory en LFZ Launcher" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge soporte">Errores y Java</span>
+                    <h3 class="tutorial-card-title">Cómo solucionar el error "Out of Memory" (Falta de Memoria)</h3>
+                    <p class="tutorial-card-desc">Guía paso a paso para solucionar el error de Out of Memory en Minecraft ajustando la RAM asignada desde Editar instancia.</p>
+                    <div class="tutorial-card-footer">
+                        <span>Steykel &bull; 30 Jul 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/minecraft-se-cierra-solo-crash.html" class="tutorial-card" data-category="soporte">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/crash.png" alt="Minecraft se cierra solo Crash" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge soporte">Errores y Java</span>
+                    <h3 class="tutorial-card-title">Mi Minecraft se cierra solo (Crash): Causas y soluciones</h3>
+                    <p class="tutorial-card-desc">Descubre por qué Minecraft se cierra repentinamente y cómo resolver incompatibilidades de mods, shaders y versiones de Java.</p>
+                    <div class="tutorial-card-footer">
+                        <span>Steykel &bull; 30 Jul 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/sodium-vs-optifine.html" class="tutorial-card" data-category="optimizacion">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/sodium-optifine.png" alt="Sodium vs OptiFine comparativa" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge">Optimización</span>
+                    <h3 class="tutorial-card-title">Sodium vs OptiFine en 2026: ¿Cuál da realmente más FPS?</h3>
+                    <p class="tutorial-card-desc">Comparativa directa explicando por qué Sodium suele rendir mejor en PCs de bajos recursos y cuándo conviene usar cada uno.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 9 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/cuanta-ram-asignar-minecraft.html" class="tutorial-card" data-category="optimizacion">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/ram-guide.png" alt="Cuánta RAM asignar en Minecraft" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge">Optimización</span>
+                    <h3 class="tutorial-card-title">La cantidad perfecta de RAM para Minecraft (No cometas este error)</h3>
+                    <p class="tutorial-card-desc">Cómo usar el selector de RAM de LFZ Launcher correctamente para evitar tirones del Garbage Collector por exceso de memoria.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 9 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/modrinth-vs-curseforge-diferencias.html" class="tutorial-card" data-category="modpacks">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/modrinth-vs-curseforge.png" alt="Modrinth vs CurseForge" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge modpacks">Modpacks</span>
+                    <h3 class="tutorial-card-title">Modrinth vs CurseForge: Por qué todos se cambian</h3>
+                    <p class="tutorial-card-desc">Diferencias en velocidad, descargas limpias y soporte nativo dentro del buscador integrado de LFZ Launcher.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 10 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/solucion-jni-error-java-exception.html" class="tutorial-card" data-category="soporte">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/jni-error.png" alt="Solución JNI Error en Minecraft" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge soporte">Errores y Java</span>
+                    <h3 class="tutorial-card-title">Solución: 'JNI Error has occurred' al abrir Minecraft</h3>
+                    <p class="tutorial-card-desc">El error más frecuente por usar una versión incompatible de Java y cómo LFZ Launcher lo previene automáticamente.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 10 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/solucion-pantalla-negra-nvidia-sodium.html" class="tutorial-card" data-category="soporte">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/nvidia-sodium.png" alt="Pantalla negra NVIDIA y Sodium" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge soporte">Errores y Java</span>
+                    <h3 class="tutorial-card-title">Pantalla Negra en Minecraft con tarjetas NVIDIA y Sodium</h3>
+                    <p class="tutorial-card-desc">Solución al fallo de OpenGL e 'Invalid operation' con drivers NVIDIA en laptops gamer y mods de rendimiento.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 10 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/mods-revivir-pc-bajos-recursos.html" class="tutorial-card" data-category="optimizacion">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/pc-low-end.png" alt="Mods para PC de bajos recursos" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge">Optimización</span>
+                    <h3 class="tutorial-card-title">Los 5 Mods Clave para revivir una PC de 4GB de RAM en 2026</h3>
+                    <p class="tutorial-card-desc">Combinación esencial de mods para Fabric que reduce consumo de memoria y estabiliza FPS en equipos modestos.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 10 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/minecraft-fps-lag-microstuttering.html" class="tutorial-card" data-category="optimizacion">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/micro-stuttering.png" alt="Solucionar micro-stuttering en Minecraft" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge">Optimización</span>
+                    <h3 class="tutorial-card-title">¿Por qué mi Minecraft a 144 FPS se siente con lag? (Micro-stuttering)</h3>
+                    <p class="tutorial-card-desc">Qué es el frametime, por qué aparecen microtirones al cargar chunks y cómo ajustar FPS máximos y memoria.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 10 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/migrar-tlauncher-a-lfz-launcher.html" class="tutorial-card" data-category="guias">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/migration.png" alt="Migrar a LFZ Launcher" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge guias">Guías</span>
+                    <h3 class="tutorial-card-title">Cómo migrar de TLauncher al LFZ Launcher</h3>
+                    <p class="tutorial-card-desc">Cómo pasar tus mundos guardados, resource packs y mods desde otros launchers hacia instancias limpias de LFZ Launcher.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 9 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/guia-jei-just-enough-items.html" class="tutorial-card" data-category="guias">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/jei-mod.png" alt="Guía JEI Just Enough Items" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge guias">Guías</span>
+                    <h3 class="tutorial-card-title">JEI (Just Enough Items): Nunca más busques crafteos en Google</h3>
+                    <p class="tutorial-card-desc">Atajos útiles, recetas de modpacks y cómo instalar JEI directamente desde la pestaña de mods del launcher.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 9 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/grabar-cinematicas-replay-mod.html" class="tutorial-card" data-category="guias">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/replay-mod.png" alt="Grabar cinemáticas con Replay Mod" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge guias">Guías</span>
+                    <h3 class="tutorial-card-title">Cómo grabar cinemáticas increíbles con Replay Mod</h3>
+                    <p class="tutorial-card-desc">Tutorial para creadores de contenido sobre keyframes, trayectorias suaves de cámara y exportación de video.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 9 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/conectar-portales-nether.html" class="tutorial-card" data-category="guias">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/nether-portals.png" alt="Conectar portales del Nether" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge guias">Guías</span>
+                    <h3 class="tutorial-card-title">Cómo conectar portales del Nether para viajar rápido</h3>
+                    <p class="tutorial-card-desc">Conversión exacta de coordenadas X/Z entre Overworld y Nether para enlazar tus bases sin portales cruzados.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 9 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="articulos/crear-servidor-minecraft-gratis.html" class="tutorial-card" data-category="guias">
+                <div class="tutorial-card-media">
+                    <img src="assets/images/free-server.png" alt="Crear servidor de Minecraft gratis" loading="lazy">
+                </div>
+                <div class="tutorial-card-body">
+                    <span class="tutorial-badge guias">Guías</span>
+                    <h3 class="tutorial-card-title">Cómo crear un servidor de Minecraft GRATIS</h3>
+                    <p class="tutorial-card-desc">Opciones para jugar con amigos sin costo: hosting gratuito, mundos compartidos con mods y ajustes básicos.</p>
+                    <div class="tutorial-card-footer">
+                        <span>LFZ Team &bull; 9 Ago 2026</span>
+                        <span class="tutorial-read-link">Leer guía <i class="ph-bold ph-arrow-right"></i></span>
+                    </div>
+                </div>
+            </a>
+        </section>
+
+        <div class="tutorials-empty" id="tutorials-empty">
+            <h3>No se encontraron guías</h3>
+            <p>Prueba con otra palabra clave o vuelve a mostrar todas las categorías.</p>
+            <button type="button" class="btn-secondary" id="tutorials-reset">Ver todas las guías</button>
         </div>
-    </section>
+    </main>
 
     <!-- Footer -->
     <footer>
         <div class="footer-content">
             <div class="footer-logo">
-                <i class="ph-fill ph-cube"></i> LFZ <span>Launcher</span>
+                <img src="assets/images/logo-mark.png" alt="LFZ Launcher" class="brand-mark" width="24" height="24">
+                LFZ <span>Launcher</span>
             </div>
             <p>&copy; 2026 LFZ Launcher. Todos los derechos reservados.</p>
             <div class="footer-links">
-                <a href="privacidad.html">Privacidad</a> | 
-                <a href="terminos.html">Términos</a> | 
+                <a href="privacidad.html">Privacidad</a> |
+                <a href="terminos.html">Términos</a> |
                 <a href="contacto.html">Contacto</a>
             </div>
             <div class="footer-social">
@@ -200,7 +364,7 @@
                 <a href="javascript:void(0);" title="Servidor de Discord (Próximamente)"><i class="ph-fill ph-discord-logo"></i></a>
             </div>
         </div>
-                <p class="footer-author">Desarrollado por <a href="https://github.com/Steykel" target="_blank" rel="noopener">Steykel</a></p>
+        <p class="footer-author">Desarrollado por <a href="https://github.com/Steykel" target="_blank" rel="noopener">Steykel</a></p>
         <p class="footer-disclaimer">No estamos afiliados con Mojang AB ni Microsoft.</p>
     </footer>
 
