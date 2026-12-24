@@ -169,6 +169,71 @@ document.addEventListener('DOMContentLoaded', () => {
         applyTutorialFilter();
     }
 
+    // Lectura de Artículos: barra de progreso, tiempo estimado y tabla de contenidos
+    const articleBody = document.querySelector('.article-body');
+    const progressBar = document.getElementById('reading-progress-bar');
+    const readTimeEl = document.getElementById('article-readtime');
+    const tocCard = document.getElementById('article-toc-card');
+    const tocList = document.getElementById('article-toc-list');
+
+    if (articleBody) {
+        if (readTimeEl) {
+            const words = (articleBody.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+            const mins = Math.max(2, Math.ceil(words / 200));
+            readTimeEl.textContent = `${mins} min de lectura`;
+        }
+
+        const headings = Array.from(articleBody.querySelectorAll('h2, h3'))
+            .filter(h => !h.closest('.article-bottom-cta'));
+        const tocLinks = [];
+
+        if (tocCard && tocList) {
+            if (headings.length >= 2) {
+                headings.forEach((heading, idx) => {
+                    const slug = (heading.textContent || '')
+                        .toLowerCase()
+                        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                        .replace(/[^a-z0-9]+/g, '-')
+                        .replace(/^-|-$/g, '') || `seccion-${idx + 1}`;
+                    heading.id = `sec-${idx + 1}-${slug.slice(0, 40)}`;
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = `#${heading.id}`;
+                    a.textContent = heading.textContent.replace(/^[^\w¿¡]+/, '').trim();
+                    if (heading.tagName === 'H3') a.classList.add('toc-sub');
+                    li.appendChild(a);
+                    tocList.appendChild(li);
+                    tocLinks.push({ heading, link: a });
+                });
+            } else {
+                tocCard.style.display = 'none';
+            }
+        }
+
+        const updateReadingUi = () => {
+            if (progressBar) {
+                const rect = articleBody.getBoundingClientRect();
+                const bodyTop = window.scrollY + rect.top - 110;
+                const total = Math.max(1, articleBody.offsetHeight - window.innerHeight * 0.55);
+                const pct = Math.min(100, Math.max(0, ((window.scrollY - bodyTop) / total) * 100));
+                progressBar.style.width = `${pct.toFixed(1)}%`;
+            }
+
+            if (tocLinks.length > 0) {
+                let activeIdx = 0;
+                const triggerY = window.scrollY + 140;
+                for (let i = 0; i < tocLinks.length; i++) {
+                    const top = tocLinks[i].heading.getBoundingClientRect().top + window.scrollY;
+                    if (top <= triggerY) activeIdx = i;
+                }
+                tocLinks.forEach((item, i) => item.link.classList.toggle('active', i === activeIdx));
+            }
+        };
+
+        window.addEventListener('scroll', updateReadingUi, { passive: true });
+        updateReadingUi();
+    }
+
     // Efecto simple de scroll suave (Smooth Scroll)
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
